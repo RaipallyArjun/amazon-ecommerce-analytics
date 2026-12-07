@@ -1,43 +1,64 @@
- Amazon E-commerce Analytics Project
- 
- Project Overview:
+# Amazon E-commerce Analytics
 
-This project analyzes Amazon e-commerce sales data to uncover insights related to:
+[![CI](https://github.com/RaipallyArjun/amazon-ecommerce-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/RaipallyArjun/amazon-ecommerce-analytics/actions/workflows/ci.yml)
 
-Revenue performance
+End-to-end analytics pipeline on Amazon e-commerce sales data: **Python (ETL) → SQLite/SQL (RFM, aggregation) → Power BI dashboard**.
 
-Profitability
+![Dashboard](powerbi/E-commerce%20Dashboard.png)
 
-Customer segmentation (RFM)
+## Business questions
+- How are revenue and profit trending month to month?
+- Who are the top customers, and how concentrated is revenue?
+- Which RFM segments (Champions, Loyal, At Risk, Potential, Lost) drive the most value?
+- What is the average Customer Lifetime Value (CLV) per segment?
 
-Customer Lifetime Value (CLV)
+## Key results (Feb – early Apr 2025, cancelled orders excluded)
+| Metric | Value |
+|---|---|
+| Total sales | 178,815 |
+| Total profit | 71,526 (40% margin) |
+| Orders / customers | 173 / 10 |
+| Average order value | 1,033.61 |
 
-Revenue contribution by segment
+| Segment | Customers | Avg CLV | Revenue share |
+|---|---|---|---|
+| At Risk | 3 | 17,987 | 30% |
+| Loyal Customers | 2 | 22,420 | 25% |
+| Potential | 3 | 12,602 | 21% |
+| Champions | 1 | 26,005 | 15% |
+| Lost Customers | 1 | 16,205 | 9% |
 
-The project demonstrates a complete end-to-end analytics pipeline using Python, SQL, and Power BI.
+Full write-up: [reports/insights_summary.md](reports/insights_summary.md). Charts: [reports/figures/](reports/figures/).
 
- Business Objective
+## Project structure
+```
+data/raw/            source CSV
+data/processed/      cleaned data, rfm_results, segment_summary, monthly_summary
+sql/                 rfm_segmentation.sql, sales_aggregation.sql (used by the pipeline)
+scripts/             amazon_etl.py (pipeline), make_charts.py
+tests/               pytest suite
+powerbi/             dashboard screenshot
+reports/             insights + figures
+.github/workflows/   CI (tests + pipeline run)
+```
 
-The goal is to build an interactive dashboard that helps:
+## Run it
+```bash
+python -m venv .venv
+source .venv/Scripts/activate        # Git Bash on Windows (use .venv/bin/activate on Linux/macOS)
+pip install -r requirements-dev.txt
 
-Monitor sales trends
+python scripts/amazon_etl.py         # clean data, build SQLite DB, RFM, monthly + segment summaries
+python scripts/make_charts.py        # PNG charts into reports/figures/
+pytest                               # run tests
+```
 
-Identify top customers
+## Methodology
+- **Cleaning:** parse dates (`dd-mm-yy`), drop cancelled orders, duplicates, and non-positive price/quantity.
+- **Profit:** the source has no cost data, so cost is **assumed to be 60% of price** (`COST_RATIO` in `scripts/amazon_etl.py`). Profit and margin are therefore modelled, not observed.
+- **RFM:** Recency is measured from the day after the last order in the data (no hard-coded date). Each of R, F, M is scored 1–5 with `NTILE(5)`; segments are rule-based (see `sql/rfm_segmentation.sql`).
+- **CLV:** historical revenue per customer within each segment (a descriptive proxy, not a predictive model).
+- **Caveat:** only 10 customers and ~2 months of data, so segment results are illustrative.
 
-Segment customers using RFM scoring
-
-Analyze Customer Lifetime Value
-
-Support data-driven decision making
-
- Tech Stack
-
-Python (Pandas, SQLAlchemy)
-
-SQLite
-
-SQL
-
-Power BI Desktop
-
-DAX
+## Tech stack
+Python (pandas, SQLAlchemy, matplotlib), SQLite, SQL (CTEs, window functions), Power BI / DAX, pytest, GitHub Actions.

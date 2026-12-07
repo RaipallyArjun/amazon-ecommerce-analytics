@@ -1,0 +1,6 @@
+Customer_Segment,Customers,Revenue,Avg_CLV,Avg_Orders,Avg_Recency_Days,Revenue_Share_Pct
+At Risk,3,53960,17986.67,17.67,7.33,30.18
+Loyal Customers,2,44840,22420.0,19.0,2.5,25.08
+Potential,3,37805,12601.67,14.0,3.33,21.14
+Champions,1,26005,26005.0,26.0,1.0,14.54
+Lost Customers,1,16205,16205.0,14.0,8.0,9.06
