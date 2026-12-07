@@ -1,3 +1,4 @@
-pandas==3.0.1
-numpy==2.4.2
-sqlalchemy==2.0.30
+pandas>=3.0.1
+numpy>=2.4.2
+sqlalchemy>=2.0.36
+matplotlib>=3.9

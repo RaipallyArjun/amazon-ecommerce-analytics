@@ -1,4 +1,4 @@
-SalesMonth,MonthlyRevenue,TotalOrders,UniqueCustomers
-2025-02,91425,75,10
-2025-03,84770,94,10
-2025-04,2620,4,2
+SalesMonth,MonthlyRevenue,MonthlyProfit,TotalOrders,UniqueCustomers,AvgOrderValue
+2025-02,91425.0,36570.0,75,10,1219.0
+2025-03,84770.0,33908.0,94,10,901.81
+2025-04,2620.0,1048.0,4,2,655.0
